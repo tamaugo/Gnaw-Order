@@ -1,6 +1,6 @@
 # Engine setup (Godot 4.8)
 
-Empty Godot project scaffold for **Gnaw & Order**. No gameplay scenes or scripts yet — those are the next coding block.
+Godot project scaffold for **Gnaw & Order**. See [Game bootstrap](game-bootstrap.md) for game startup and smoke tests.
 
 ## Why
 
@@ -26,7 +26,7 @@ Renderer: **Forward+**. Default window: 1280×720. Application name: **Gnaw & Or
 godot --version
 # expect: 4.8.stable.official.6b1d9928d
 
-cd /home/user/work/gnaw-and-order
+# From the repository root
 godot --headless --editor --path . --quit
 # expect: exit 0, project scan completes, .godot/ created
 ```
@@ -41,13 +41,10 @@ Notes from verification:
 
 - Headless editor import is the reliable check on agent tty sessions (`DISPLAY` unset).
 - Under Xvfb the editor reaches Vulkan via **llvmpipe**; ALSA has no card and falls back to the dummy audio driver.
-- Running the game (`godot --path .`) fails until a main scene exists — expected for an empty scaffold.
 
 ## Not done yet
 
 - macOS export templates / Mac demo export
-- Main scene, cutaway lodge, any GDScript
-- Commit / `.gitignore` for `.godot/` (decide when the repo is initialized)
 
 ## Source
 

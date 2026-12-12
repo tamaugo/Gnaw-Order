@@ -10,8 +10,9 @@ Every block of work gets a doc in this folder in the **same change**. The doc sh
 
 | Block | Doc | Status |
 |---|---|---|
-| Engine / empty Godot project | [`engine-setup.md`](engine-setup.md) | Done (Linux editor verified) |
+| Engine setup | [`engine-setup.md`](engine-setup.md) | Done (Linux editor verified) |
 | GitHub + Orca repo | [`repo.md`](repo.md) | Done |
+| Game bootstrap (#1) | [`game-bootstrap.md`](game-bootstrap.md) | Done |
 | Vault cutaway scene | — | Not started (Astra) |
 | Beaver assign loop | — | Not started |
 | Resources UI | — | Not started |
