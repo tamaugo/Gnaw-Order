@@ -1,0 +1,121 @@
+# Gnaw & Order — Game Design Handoff
+
+**Genre**: Colony / Vault-style management simulation  
+**Inspiration**: Fallout Shelter, re-skinned and re-themed around beavers and ecological engineering  
+**Working Title**: Gnaw & Order
+
+---
+
+## Core Fantasy
+You are the Overseer of a growing beaver colony. Build, expand, and defend a massive dam + multi-level lodge complex. Assign beavers to jobs, manage resources, survive environmental threats, and turn a muddy stream into an engineered wetland empire.
+
+---
+
+## Threats
+Primary threats that create tension and force decisions:
+- **Floods & droughts** — water level is both resource and danger. Too high = dam strain / lodge flooding. Too low = food/water crisis.
+- **Predators** — wolves, bears, otters, coyotes, and (occasionally) humans or logging crews. They attack surface workers or try to breach the dam.
+- **Rival colonies** — other beaver groups compete for territory, wood, and water. Can raid or be raided.
+- **Structural failure** — poorly maintained dams collapse under pressure, storms, or neglect.
+- **Disease & parasites** — spread faster in overcrowded or dirty lodges.
+- **Seasonal pressure** — winter freezes food and slows construction; spring melt causes floods.
+- **Human encroachment** (optional late-game) — roads, traps, or development that forces relocation or sabotage.
+
+---
+
+## Goal
+Grow a thriving, self-sustaining colony that can weather any season and threat. Long-term goals include:
+- Building the largest / most stable dam complex in the region
+- Reaching high population milestones while keeping happiness high
+- Completing “masterwork” projects (e.g., multi-level lodge, hydro-engineering upgrades, full wetland restoration)
+- Surviving a set number of in-game years or a specific “endurance” challenge
+
+---
+
+## End Cases
+
+**Win conditions** (multiple, player chooses or unlocks):
+- Survive 5 / 10 / 20 in-game years with population above a threshold
+- Complete the “Grand Dam” + “Grand Lodge” projects
+- Achieve a specific ecological score (healthy wetland, high biodiversity, stable water levels)
+- Defeat or absorb a rival colony and control the river system
+
+**Lose conditions**:
+- Population drops to 0
+- Main dam collapses and is not rebuilt in time
+- Critical resource (food or water) hits zero for too long
+- Happiness stays critically low long enough that beavers abandon the colony
+
+---
+
+## Strategies / Core Loop
+Classic management-sim loop with beaver flavor:
+1. **Build** rooms and dam sections (power/energy is replaced by “water flow” or “structural integrity”).
+2. **Assign** beavers to roles: foragers, builders, dam engineers, guards, breeders, healers, researchers.
+3. **Manage resources**: wood, water, food (aquatic plants, fish, bark), building materials, tools.
+4. **Respond to incidents**: floods, raids, fires (rare), disease outbreaks, structural cracks.
+5. **Expand** outward (more territory) and downward/deeper into the lodge.
+6. **Specialize & tech up**: unlock better dams, irrigation, traps, breeding programs, etc.
+
+Key strategic layers:
+- Water management is the central puzzle (unlike Fallout Shelter’s power/food/water triangle).
+- Seasonal planning (stockpile before winter, reinforce before spring melt).
+- Risk vs. reward on surface expeditions for rare materials.
+- Population control + happiness (overcrowding causes fights and disease).
+
+---
+
+## Tech Stack
+C++ native (primary target).
+
+Recommended approaches:
+- **Desktop first**: C++ + SDL2 or SFML for rendering/input, or a lightweight engine. Easiest path for pixel art and simulation logic.
+- **Alternative**: Godot (GDExtension in C++) or Unreal if more tooling is desired later.
+- **Not browser-based** by default. Pure C++ does not run in a browser without compilation to WebAssembly (Emscripten). A web version is possible later via WASM, but the primary build should be native desktop (Windows / Linux / macOS). A Linux server is unnecessary unless multiplayer or cloud saves are added.
+
+Recommended starting stack: C++ + SDL2 (or Raylib for faster prototyping) + straightforward simulation code. Pixel-perfect rendering is straightforward in this setup.
+
+---
+
+## Art Style
+Pixel art, but **high-detail and relatively realistic** (not chibi or super-cartoon).
+- Detailed fur texture, accurate beaver proportions, realistic water and wood rendering in pixel form.
+- Isometric or 3/4 top-down view of the dam + multi-level lodge cross-section (similar to Fallout Shelter’s vault view).
+- High-resolution sprites (e.g., 64×64 or larger base) with careful shading so it feels “realistic pixel” rather than 8-bit.
+- Strong environmental lighting (day/night, weather, water reflections).
+- Reference vibe: detailed modern pixel games with realistic materials (certain isometric RPGs or high-effort indie sims).
+
+---
+
+## Weather & Seasons
+Weather is a core system, not flavor:
+- **Seasons** cycle (Spring flood, Summer growth, Autumn stockpile, Winter freeze).
+- Rain raises water levels and can damage incomplete dams.
+- Droughts lower water, reduce food, and increase predator pressure.
+- Storms can cause structural damage or temporary work stoppages.
+- Snow/ice slows movement and construction; frozen water is both a resource and a hazard.
+- Visible effects on the map (water level animation, snow accumulation, rain particles in pixel style).
+
+---
+
+## Setting / World
+A temperate river valley / wetland ecosystem. Beavers are the protagonists trying to engineer a stable habitat.
+- Surface layer: river, banks, forests, clearings.
+- Underground/lodge layer: multi-level beaver lodge rooms (sleeping dens, food storage, nurseries, workshops, water channels).
+- The dam itself is a buildable, expandable structure with integrity, height, and flow control.
+- Optional lore: humans have receded or are rare; nature is reclaiming land and beavers are the dominant engineers. Or pure wildlife sim with no humans.
+
+---
+
+## Other Important Systems
+- **Resources**: Wood, Water, Food, Building Materials, Tools, Morale/Happiness, Structural Integrity.
+- **Beaver stats**: Strength, Intelligence, Endurance, Luck (or beaver equivalents: Gnawing, Engineering, Swimming, etc.). Specializations and leveling.
+- **Rooms / Structures**: Sleeping dens, Nurseries, Food stores, Workshops, Guard posts, Water channels, Research burrows, Hydro-engineering rooms.
+- **Progression**: Tech tree focused on better dams, irrigation, traps, medicine, breeding.
+- **Incidents & Events**: Random and seasonal events that force player response.
+- **UI**: Clean management interface with clear resource bars, beaver assignment, and a living cross-section of the lodge + dam.
+- **Audio**: Ambient river sounds, wood-gnawing, weather effects, light music that shifts with seasons.
+
+---
+
+**Document Status**: Initial design handoff — ready for expansion on resources, room list, tech tree, first-hour loop, or art direction references.

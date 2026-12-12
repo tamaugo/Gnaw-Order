@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gnaw & Order — Design Decisions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e8efe6;
+      --bg-deep: #d2ddd0;
+      --ink: #1c2a22;
+      --ink-soft: #3d5246;
+      --line: #a8b9ad;
+      --wood: #6b4a2e;
+      --wood-deep: #4a321e;
+      --water: #2f6f7a;
+      --water-bright: #3d8a96;
+      --moss: #4f7a4a;
+      --warn: #9a5b2e;
+      --panel: rgba(252, 250, 245, 0.92);
+      --shadow: 0 10px 30px rgba(28, 42, 34, 0.08);
+      --radius: 14px;
+      --mono: "Source Sans 3", system-ui, sans-serif;
+      --display: "Fraunces", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--mono);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #c5d9cf 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #b7cdd1 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(232, 239, 230, 0.85);
+      border-bottom: 1px solid var(--line);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--water); }
+    .progress-wrap {
+      flex: 1;
+      min-width: 160px;
+      max-width: 320px;
+    }
+    .progress-label {
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress {
+      height: 8px;
+      background: #c5d2c8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--moss), var(--water));
+      transition: width 0.25s ease;
+    }
+    .actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    button, .btn {
+      font: inherit;
+      font-weight: 600;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.55rem 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    button:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--wood);
+      color: #f7f1e8;
+    }
+    .btn-primary:hover { background: var(--wood-deep); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .btn-ghost:hover { border-color: var(--water); color: var(--water); }
+
+    main {
+      width: min(920px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.5rem 0 5rem;
+    }
+
+    .hero {
+      margin: 1rem 0 1.75rem;
+      animation: rise 0.55s ease both;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.05;
+      margin: 0 0 0.6rem;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 42rem;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.75rem;
+      animation: rise 0.55s ease 0.05s both;
+    }
+    .toc a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.45);
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .toc a:hover { color: var(--water); border-color: var(--water); }
+    .toc a.done {
+      background: rgba(79, 122, 74, 0.12);
+      border-color: var(--moss);
+      color: var(--moss);
+    }
+
+    .section {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.25rem 1.1rem;
+      margin-bottom: 1rem;
+      animation: rise 0.5s ease both;
+    }
+    .section:nth-child(odd) { animation-delay: 0.04s; }
+    .section h2 {
+      font-family: var(--display);
+      font-size: 1.35rem;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .blurb {
+      margin: 0 0 1rem;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+    .options {
+      display: grid;
+      gap: 0.55rem;
+    }
+    label.option {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.65rem;
+      align-items: start;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.55);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    label.option:hover {
+      border-color: var(--water-bright);
+      transform: translateY(-1px);
+    }
+    label.option:has(:checked) {
+      border-color: var(--water);
+      background: rgba(47, 111, 122, 0.08);
+    }
+    label.option input {
+      margin-top: 0.2rem;
+      accent-color: var(--water);
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+    .option strong {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.15rem;
+    }
+    .option small {
+      display: block;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+
+    .thoughts {
+      margin-top: 0.9rem;
+    }
+    .thoughts label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      margin-bottom: 0.35rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: var(--water);
+      box-shadow: 0 0 0 3px rgba(47, 111, 122, 0.15);
+    }
+
+    .export {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      border: 1px dashed var(--line);
+      background: rgba(255,255,255,0.4);
+    }
+    .export h2 {
+      font-family: var(--display);
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+    }
+    .export pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #1c2a22;
+      color: #e8efe6;
+      border-radius: 12px;
+      padding: 1rem;
+      max-height: 360px;
+      overflow: auto;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--ink);
+      color: #f4f7f4;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 0.75rem 1rem; }
+      main { width: min(100% - 1.25rem, 920px); }
+      .section { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Gnaw <span>&amp;</span> Order</div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Decisions filled</span>
+        <span id="progressText">0 / 0</span>
+      </div>
+      <div class="progress"><i id="progressBar"></i></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-ghost" id="btnClear">Clear</button>
+      <button type="button" class="btn-ghost" id="btnCopy">Copy summary</button>
+      <button type="button" class="btn-primary" id="btnExport">Download JSON</button>
+    </div>
+  </div>
+
+  <main>
+    <header class="hero">
+      <h1>Design decision board</h1>
+      <p>Pick options from the handoff, or write your own thoughts on each topic. Choices autosave in this browser.</p>
+    </header>
+
+    <nav class="toc" id="toc" aria-label="Sections"></nav>
+    <div id="sections"></div>
+
+    <section class="export" id="summaryPanel">
+      <h2>Live summary</h2>
+      <p class="blurb">Updates as you choose. Copy or download when ready to hand back.</p>
+      <pre id="summary">Loading…</pre>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const STORAGE_KEY = "gnaw-order-decisions-v1";
+
+    const SECTIONS = [
+      {
+        id: "title",
+        title: "Working title",
+        blurb: "Name on the box / repo / pitch.",
+        multi: false,
+        options: [
+          { id: "gnaw", label: "Gnaw & Order", detail: "Current working title from the handoff." },
+          { id: "other", label: "Something else", detail: "Write the preferred title in thoughts." }
+        ]
+      },
+      {
+        id: "fantasy",
+        title: "Core fantasy",
+        blurb: "What the player feels they are doing.",
+        multi: false,
+        options: [
+          { id: "overseer", label: "Colony overseer", detail: "Assign beavers, expand dam + lodge, survive seasons." },
+          { id: "engineer", label: "Hydro engineer first", detail: "Water flow / dam integrity is the star; colony is secondary." },
+          { id: "ecology", label: "Wetland steward", detail: "Biodiversity and restoration score drive long-term goals." }
+        ]
+      },
+      {
+        id: "view",
+        title: "Camera / presentation",
+        blurb: "How the dam and lodge are shown.",
+        multi: false,
+        options: [
+          { id: "vault", label: "Vault-style cross-section", detail: "Multi-level lodge cutaway like Fallout Shelter." },
+          { id: "iso", label: "Isometric / 3⁄4 top-down", detail: "Surface + dam + lodge in one isometric world." },
+          { id: "hybrid", label: "Hybrid", detail: "Surface map + separate lodge cross-section view." }
+        ]
+      },
+      {
+        id: "art",
+        title: "Art style",
+        blurb: "Visual direction for sprites and environments.",
+        multi: false,
+        options: [
+          { id: "realistic-pixel", label: "High-detail realistic pixel", detail: "Detailed fur, water, wood — not chibi." },
+          { id: "stylized-pixel", label: "Stylized / readable pixel", detail: "Clearer silhouettes, slightly cartoony for UI clarity." },
+          { id: "painted", label: "Hand-painted / non-pixel", detail: "Leave pixel art; use softer illustration." }
+        ]
+      },
+      {
+        id: "stack",
+        title: "Tech stack",
+        blurb: "Primary build target from the handoff.",
+        multi: false,
+        options: [
+          { id: "sdl2", label: "C++ + SDL2", detail: "Native desktop, full control." },
+          { id: "raylib", label: "C++ + Raylib", detail: "Faster prototyping, still native." },
+          { id: "godot", label: "Godot (GDExtension C++)", detail: "More tooling; C++ where it matters." },
+          { id: "other-stack", label: "Other", detail: "Note preferred stack in thoughts." }
+        ]
+      },
+      {
+        id: "platform",
+        title: "Platform priority",
+        blurb: "Where the first playable should ship.",
+        multi: true,
+        options: [
+          { id: "linux", label: "Linux", detail: "Primary for development / your machine." },
+          { id: "windows", label: "Windows", detail: "Broader player reach." },
+          { id: "mac", label: "macOS", detail: "Nice-to-have later." },
+          { id: "web-later", label: "Web later (WASM)", detail: "Not first; possible after native." }
+        ]
+      },
+      {
+        id: "water",
+        title: "Central puzzle: water",
+        blurb: "How dominant water management should feel.",
+        multi: false,
+        options: [
+          { id: "primary", label: "Primary systems puzzle", detail: "Water level, flow, dam strain drive most decisions." },
+          { id: "triangle", label: "Part of a resource triangle", detail: "Water / food / wood roughly equal weight." },
+          { id: "background", label: "Background pressure", detail: "Seasons matter more than micromanaging flow." }
+        ]
+      },
+      {
+        id: "threats",
+        title: "Threats to keep (v1)",
+        blurb: "Select which threats belong in the first vertical slice.",
+        multi: true,
+        options: [
+          { id: "flood-drought", label: "Floods & droughts", detail: "Water too high or too low." },
+          { id: "predators", label: "Predators", detail: "Wolves, bears, otters, etc." },
+          { id: "rivals", label: "Rival colonies", detail: "Territory / raids." },
+          { id: "structure", label: "Structural failure", detail: "Dam cracks, collapse risk." },
+          { id: "disease", label: "Disease & parasites", detail: "Overcrowding / dirty lodges." },
+          { id: "seasons", label: "Seasonal pressure", detail: "Winter freeze, spring melt." },
+          { id: "humans", label: "Human encroachment", detail: "Optional late-game." }
+        ]
+      },
+      {
+        id: "win",
+        title: "Win conditions (priority)",
+        blurb: "Which victory paths matter first.",
+        multi: true,
+        options: [
+          { id: "survive", label: "Survive N years", detail: "Population above a threshold." },
+          { id: "grand", label: "Grand Dam + Grand Lodge", detail: "Masterwork construction goals." },
+          { id: "ecology", label: "Ecological score", detail: "Healthy wetland / biodiversity." },
+          { id: "rivals", label: "Defeat / absorb rivals", detail: "Control the river system." }
+        ]
+      },
+      {
+        id: "lose",
+        title: "Lose conditions",
+        blurb: "Confirm which failure states feel fair.",
+        multi: true,
+        options: [
+          { id: "pop0", label: "Population → 0", detail: "Hard fail." },
+          { id: "dam", label: "Dam collapses unrepaired", detail: "Timer after collapse." },
+          { id: "resource", label: "Food/water zero too long", detail: "Grace period then fail." },
+          { id: "abandon", label: "Happiness collapse → abandon", detail: "Soft social fail." }
+        ]
+      },
+      {
+        id: "roles",
+        title: "Beaver roles (v1)",
+        blurb: "Jobs you want assignable in the first playable.",
+        multi: true,
+        options: [
+          { id: "foragers", label: "Foragers", detail: "Food gathering." },
+          { id: "builders", label: "Builders", detail: "Rooms and structures." },
+          { id: "engineers", label: "Dam engineers", detail: "Integrity / flow control." },
+          { id: "guards", label: "Guards", detail: "Predator / raid defense." },
+          { id: "breeders", label: "Breeders / nursery", detail: "Population growth." },
+          { id: "healers", label: "Healers", detail: "Disease response." },
+          { id: "researchers", label: "Researchers", detail: "Tech unlocks." }
+        ]
+      },
+      {
+        id: "resources",
+        title: "Resources (v1)",
+        blurb: "What appears on the resource bar early.",
+        multi: true,
+        options: [
+          { id: "wood", label: "Wood", detail: "Primary building stock." },
+          { id: "water", label: "Water", detail: "Level + usable stock if distinct." },
+          { id: "food", label: "Food", detail: "Plants, fish, bark." },
+          { id: "materials", label: "Building materials", detail: "Processed / rare mats." },
+          { id: "tools", label: "Tools", detail: "Work speed / quality." },
+          { id: "morale", label: "Morale / happiness", detail: "Soft resource." },
+          { id: "integrity", label: "Structural integrity", detail: "Dam health meter." }
+        ]
+      },
+      {
+        id: "setting",
+        title: "World / lore",
+        blurb: "Tone of the setting.",
+        multi: false,
+        options: [
+          { id: "wildlife", label: "Pure wildlife sim", detail: "No humans; nature only." },
+          { id: "rare-humans", label: "Humans rare / receding", detail: "Occasional late pressure." },
+          { id: "conflict", label: "Active human conflict", detail: "Logging, roads, traps as recurring threats." }
+        ]
+      },
+      {
+        id: "first-hour",
+        title: "First-hour loop priority",
+        blurb: "What the prototype should prove first.",
+        multi: false,
+        options: [
+          { id: "build-assign", label: "Build + assign loop", detail: "Rooms, jobs, basic resources ticking." },
+          { id: "water-season", label: "Water + season beat", detail: "One flood/drought cycle feels good." },
+          { id: "incident", label: "Incident response", detail: "One raid or crack forces a scramble." },
+          { id: "visual", label: "Living cross-section feel", detail: "Beavers moving in a readable lodge." }
+        ]
+      },
+      {
+        id: "scope",
+        title: "Prototype scope",
+        blurb: "How big the first playable should be.",
+        multi: false,
+        options: [
+          { id: "tiny", label: "Tiny vertical slice", detail: "One lodge level, few rooms, one season." },
+          { id: "medium", label: "Medium demo", detail: "Dam + lodge, 2–3 seasons, 2 threat types." },
+          { id: "ambitious", label: "Ambitious alpha", detail: "Full loop with tech and rivals sketched in." }
+        ]
+      }
+    ];
+
+    const state = loadState();
+
+    function defaultState() {
+      return {
+        choices: {},
+        thoughts: {}
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          choices: parsed.choices || {},
+          thoughts: parsed.thoughts || {}
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+      renderSummary();
+      updateTocDone();
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function sectionAnswered(section) {
+      const c = state.choices[section.id];
+      const t = (state.thoughts[section.id] || "").trim();
+      const hasChoice = Array.isArray(c) ? c.length > 0 : Boolean(c);
+      return hasChoice || t.length > 0;
+    }
+
+    function updateProgress() {
+      const total = SECTIONS.length;
+      const done = SECTIONS.filter(sectionAnswered).length;
+      document.getElementById("progressText").textContent = `${done} / ${total}`;
+      document.getElementById("progressBar").style.width = `${(done / total) * 100}%`;
+    }
+
+    function updateTocDone() {
+      SECTIONS.forEach((s) => {
+        const a = document.querySelector(`.toc a[href="#${s.id}"]`);
+        if (a) a.classList.toggle("done", sectionAnswered(s));
+      });
+    }
+
+    function buildToc() {
+      const toc = document.getElementById("toc");
+      toc.innerHTML = SECTIONS.map((s) =>
+        `<a href="#${s.id}">${s.title}</a>`
+      ).join("");
+    }
+
+    function buildSections() {
+      const root = document.getElementById("sections");
+      root.innerHTML = SECTIONS.map((s) => {
+        const type = s.multi ? "checkbox" : "radio";
+        const selected = state.choices[s.id];
+        const selectedSet = new Set(
+          Array.isArray(selected) ? selected : selected ? [selected] : []
+        );
+        const options = s.options.map((o) => `
+          <label class="option">
+            <input type="${type}" name="${s.id}" value="${o.id}" ${selectedSet.has(o.id) ? "checked" : ""} />
+            <span>
+              <strong>${o.label}</strong>
+              <small>${o.detail}</small>
+            </span>
+          </label>
+        `).join("");
+        const thought = state.thoughts[s.id] || "";
+        return `
+          <section class="section" id="${s.id}">
+            <h2>${s.title}</h2>
+            <p class="blurb">${s.blurb}${s.multi ? " (pick any that apply)" : ""}</p>
+            <div class="options" data-section="${s.id}" data-multi="${s.multi}">
+              ${options}
+            </div>
+            <div class="thoughts">
+              <label for="thought-${s.id}">Your thoughts</label>
+              <textarea id="thought-${s.id}" data-thought="${s.id}" placeholder="Agree, disagree, add nuance…">${escapeHtml(thought)}</textarea>
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function bindEvents() {
+      document.getElementById("sections").addEventListener("change", (e) => {
+        const input = e.target;
+        if (!(input instanceof HTMLInputElement)) return;
+        const sectionId = input.name;
+        const section = SECTIONS.find((s) => s.id === sectionId);
+        if (!section) return;
+        if (section.multi) {
+          const checked = [...document.querySelectorAll(`input[name="${sectionId}"]:checked`)].map((el) => el.value);
+          state.choices[sectionId] = checked;
+        } else {
+          state.choices[sectionId] = input.value;
+        }
+        saveState();
+      });
+
+      document.getElementById("sections").addEventListener("input", (e) => {
+        const el = e.target;
+        if (!(el instanceof HTMLTextAreaElement)) return;
+        const id = el.dataset.thought;
+        if (!id) return;
+        state.thoughts[id] = el.value;
+        saveState();
+      });
+
+      document.getElementById("btnClear").addEventListener("click", () => {
+        if (!confirm("Clear all choices and thoughts?")) return;
+        Object.assign(state, defaultState());
+        localStorage.removeItem(STORAGE_KEY);
+        buildSections();
+        saveState();
+        toast("Cleared");
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", async () => {
+        const text = buildSummaryText();
+        try {
+          await navigator.clipboard.writeText(text);
+          toast("Summary copied");
+        } catch {
+          toast("Copy failed — select from Live summary");
+        }
+      });
+
+      document.getElementById("btnExport").addEventListener("click", () => {
+        const payload = {
+          game: "Gnaw & Order",
+          exportedAt: new Date().toISOString(),
+          decisions: SECTIONS.map((s) => ({
+            id: s.id,
+            title: s.title,
+            choices: labelChoices(s),
+            choiceIds: state.choices[s.id] || (s.multi ? [] : null),
+            thoughts: (state.thoughts[s.id] || "").trim()
+          }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "gnaw-and-order-decisions.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        toast("JSON downloaded");
+      });
+    }
+
+    function labelChoices(section) {
+      const raw = state.choices[section.id];
+      const ids = Array.isArray(raw) ? raw : raw ? [raw] : [];
+      return ids.map((id) => {
+        const opt = section.options.find((o) => o.id === id);
+        return opt ? opt.label : id;
+      });
+    }
+
+    function buildSummaryText() {
+      const lines = ["# Gnaw & Order — Design Decisions", ""];
+      for (const s of SECTIONS) {
+        const labels = labelChoices(s);
+        const thoughts = (state.thoughts[s.id] || "").trim();
+        lines.push(`## ${s.title}`);
+        lines.push(labels.length ? `Choice: ${labels.join("; ")}` : "Choice: (none)");
+        if (thoughts) lines.push(`Thoughts: ${thoughts}`);
+        lines.push("");
+      }
+      return lines.join("\n");
+    }
+
+    function renderSummary() {
+      document.getElementById("summary").textContent = buildSummaryText();
+    }
+
+    buildToc();
+    buildSections();
+    bindEvents();
+    updateProgress();
+    renderSummary();
+    updateTocDone();
+  </script>
+</body>
+</html>

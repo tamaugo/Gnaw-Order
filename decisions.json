@@ -1,0 +1,96 @@
+{
+  "game": "Gnaw & Order",
+  "exportedAt": "2026-12-12",
+  "decisions": [
+    {
+      "id": "title",
+      "title": "Working title",
+      "choices": ["Gnaw & Order"],
+      "thoughts": ""
+    },
+    {
+      "id": "fantasy",
+      "title": "Core fantasy",
+      "choices": ["Colony overseer"],
+      "thoughts": "Start by building the dam, gaining colony members, light fox defense later. Past a membership threshold, manage satisfaction. Collect sticks and quality lumber. Soft politics, dam upkeep, population management."
+    },
+    {
+      "id": "view",
+      "title": "Camera / presentation",
+      "choices": ["Vault-style cross-section"],
+      "thoughts": "Cutaway lodge that scrolls downward. Start as a big dam mound with 2–3 spaces, entrances/exit. Expand facilities downward into dirt. Top: skybox, trees L/R, mound over a river with water on both sides, weather effects."
+    },
+    {
+      "id": "art",
+      "title": "Art style",
+      "choices": ["High-detail realistic pixel"],
+      "thoughts": "High-quality pixel art, sprite-based."
+    },
+    {
+      "id": "stack",
+      "title": "Tech stack",
+      "choices": ["Godot"],
+      "thoughts": "Must compile/run on Linux (workers/agents). Demo on MacBook (macOS). Hard requirement."
+    },
+    {
+      "id": "platform",
+      "title": "Platform priority",
+      "choices": ["macOS", "Linux"],
+      "thoughts": "Linux for development; macOS for demos."
+    },
+    {
+      "id": "water",
+      "title": "Central puzzle: water",
+      "choices": ["Part of a resource triangle"],
+      "thoughts": "Water is set dressing + resource. v1 resources: water, sticks, quality lumber. Later: equipment, spears, popularity, influence. Autumn only for now."
+    },
+    {
+      "id": "threats",
+      "title": "Threats to keep (v1)",
+      "choices": [],
+      "thoughts": "No floods/droughts. Predators later, no direct combat until basics. No territorial raids yet (politics later). No deep structural failure. Resource runs without expedition combat. No disease. No full seasons (autumn). No humans."
+    },
+    {
+      "id": "win",
+      "title": "Win conditions (priority)",
+      "choices": ["Survive autumn→winter month"],
+      "thoughts": "Win = survive a whole month from autumn to winter."
+    },
+    {
+      "id": "lose",
+      "title": "Lose conditions",
+      "choices": ["Population collapse", "Dam collapse", "Beavers leave on resource failure", "Usurpation on low happiness"],
+      "thoughts": "Population falls / dam collapses. Water/food shortages make beavers leave. Low happiness → usurped, game over."
+    },
+    {
+      "id": "roles",
+      "title": "Beaver roles (v1)",
+      "choices": ["Foragers", "Breeders / nursery"],
+      "thoughts": "Builders and dam engineers = general population availability. No dedicated guards (all defend). No healers. No tech tree yet."
+    },
+    {
+      "id": "resources",
+      "title": "Resources (v1)",
+      "choices": ["Sticks", "Quality lumber", "Water", "Food", "Building materials", "Morale / happiness"],
+      "thoughts": ""
+    },
+    {
+      "id": "setting",
+      "title": "World / lore",
+      "choices": ["Pure wildlife sim"],
+      "thoughts": ""
+    },
+    {
+      "id": "first-hour",
+      "title": "First-hour loop priority",
+      "choices": ["Build + assign loop"],
+      "thoughts": ""
+    },
+    {
+      "id": "scope",
+      "title": "Prototype scope",
+      "choices": ["Tiny vertical slice"],
+      "thoughts": ""
+    }
+  ]
+}
